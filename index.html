@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSA Encryption Tool</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>RSA Encryption Tool</h1>
+<label>Plaintext</label>
+<textarea id="plaintext" placeholder="Enter text to encrypt"></textarea>
+<label>Ciphertext</label>
+<textarea id="ciphertext" placeholder="Encrypted output or ciphertext to decrypt"></textarea>
+<button onclick="generateKeys()">Generate RSA Keys</button>
+<button onclick="runEncryption()">Encrypt</button>
+<button onclick="runDecryption()">Decrypt</button>
+<label>Public Key</label>
+<textarea id="publicKey" readonly></textarea>
+<label>Private Key</label>
+<textarea id="privateKey" readonly></textarea>
+<label>Result</label>
+<textarea id="result" readonly></textarea>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
