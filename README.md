@@ -43,7 +43,9 @@ This is an opt-in authentication demonstration, not a production access-control 
 3. Run `node --env-file=.env server.js`. Open http://127.0.0.1:8000.
 4. The app rejects operator mode in production or when binding to a non-loopback host. It uses in-memory sessions, expires cookies after 30 minutes, regenerates on login and destroys sessions on logout. Credentials (not crypto data) are submitted to that local server.
 
-The default public demo is also deployable as static files (`index.html`, `style.css`, `main.js`, `rsa-crypto.js`) behind HTTPS. Serve only those files for a static deployment; the local operator gate requires Express.
+## Hosted public workspace
+
+The Render Blueprint publishes the same application as a static HTTPS site. Run `node scripts/build-static.mjs` to assemble exactly four original browser assets into `dist/`. The private operator server, login files, dependency metadata and test fixtures are deliberately excluded. The Blueprint declares a restrictive Content Security Policy (including no outbound browser connections), frame blocking, no referrer and no-store response headers. No server or credentials are needed for the public workspace; Web Crypto executes both actual encryption formats in the visitor's browser. Use only demonstration keys and messages on the public site. The local operator gate requires Express and is not deployed.
 
 ## Verification
 
@@ -52,7 +54,7 @@ npm test
 npm audit --omit=dev
 ```
 
-Tests cover the original round trip, independent Node.js RSA/AES-GCM interoperability, exact UTF-8 input boundaries, malformed keys, wrong-key and tampered ciphertext rejection, supported formats, generated randomness, safe demo routes, local session login/logout and cross-origin request checks. GitHub Actions runs the same suite and dependency audit. A desktop and mobile browser smoke test also exercised key generation, import/export, direct and hybrid encryption, decryption, clearing, and session login/logout.
+Tests cover the four-file static publish allowlist and header configuration, the original round trip, independent Node.js RSA/AES-GCM interoperability, exact UTF-8 input boundaries, malformed keys, wrong-key and tampered ciphertext rejection, supported formats, generated randomness, safe demo routes, local session login/logout and cross-origin request checks. GitHub Actions runs the same suite and dependency audit. A desktop and mobile browser smoke test also exercised key generation, import/export, direct and hybrid encryption, decryption, clearing, and session login/logout.
 
 See [security notes](docs/SECURITY.md) for limitations.
 
